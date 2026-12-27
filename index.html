@@ -37,11 +37,10 @@ layout: default
     <div class="wrap">
       <h2 id="feature-title" aria-label="{{ featured.name | escape }}">{% include actuelly-wordmark.svg %}</h2>
       <div class="feature-text">
-        <p>My own project</p>
+        <p class="feature-lead">{{ featured.summary | escape }}</p>
         <div>
-          <p>{{ featured.summary | escape }}</p>
-          <p class="feature-detail">{{ featured.description | escape }}</p>
-        {% if featured.detail %}<p class="feature-detail">{{ featured.detail | escape }}</p>{% endif %}
+          <p>{{ featured.description | escape }}</p>
+          {% if featured.detail %}<p>{{ featured.detail | escape }}</p>{% endif %}
           <a class="button" href="{{ featured.url }}">{{ featured.link_label | escape }}</a>
         </div>
       </div>
