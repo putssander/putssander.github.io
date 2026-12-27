@@ -3,44 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#10171c">
   {% seo %}
+  <link rel="preload" href="{{ '/assets/fonts/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
 </head>
-<body>
+<body{% if page.url == '/' %} class="home"{% endif %}>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a class="site-name" href="{{ '/' | relative_url }}">
-        <span class="wordmark">Sander<br>Puts<span aria-hidden="true">*</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="{{ '/#projects' | relative_url }}">Clinical</a>
-        <a href="{{ '/#independent' | relative_url }}">Independent</a>
-        <a href="{{ '/#project-index' | relative_url }}">Index</a>
-        <a href="{{ '/#about' | relative_url }}">About</a>
-        <a href="{{ '/blog/' | relative_url }}">Notes</a>
-      </div>
+    <nav class="wrap" aria-label="Primary navigation">
+      {% unless page.url == '/' %}<a class="site-name" href="{{ '/' | relative_url }}">Sander Puts</a>{% endunless %}
+      <a href="{{ '/#work' | relative_url }}">Work</a>
+      <a href="{{ '/#actuelly' | relative_url }}">Actuelly</a>
+      {% if site.posts.size > 0 %}<a href="{{ '/blog/' | relative_url }}">Notes</a>{% endif %}
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main id="content" class="site-main">
+  <main id="content">
     {{ content }}
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-statement">Let’s make<br><em>something useful.</em></p>
-      <div class="footer-meta">
-        <p>Based in the Netherlands</p>
-        <p><a href="mailto:putssander@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a></p>
-      </div>
-      <div class="footer-meta footer-right">
-        <p>© {{ 'now' | date: '%Y' }} Sander Puts</p>
-        <p><a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
-      </div>
+  <footer id="contact" class="site-footer">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="footer-links"><a href="https://www.clinicaldatascience.nl/sander-puts">Clinical Data Science</a> <a href="https://scholar.google.com/citations?user=NxRF8PIAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://orcid.org/0000-0003-4148-1755">ORCID</a> <a href="https://github.com/putssander">GitHub</a> <a href="https://huggingface.co/sander-puts">Hugging Face</a> <a href="https://www.linkedin.com/in/sander-puts-66070557/">LinkedIn</a></p>
     </div>
   </footer>
 </body>

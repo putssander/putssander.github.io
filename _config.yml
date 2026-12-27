@@ -1,9 +1,9 @@
 title: Sander Puts
-tagline: Clinical NLP researcher & human-centred AI builder
+tagline: Natural language processing for clinical text
 description: >-
-  Researcher at Maastro Clinic and Maastricht University, working on Clinical
-  NLP and human-centred AI. Explore research software, public demonstrations,
-  release dates and independent projects.
+  Sander Puts is a researcher at Maastro Clinic and Maastricht University who
+  develops and validates natural language processing for clinical text.
+  Research software, independent projects and contact details.
 url: "https://sanderputs.com"
 author:
   name: Sander Puts
@@ -12,7 +12,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/images/og-v3.png
+      image: /assets/images/og-v4.png
 
 permalink: /blog/:year/:month/:title/
 

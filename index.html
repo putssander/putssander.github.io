@@ -1,132 +1,91 @@
 ---
 layout: default
 ---
-<section class="hero" aria-labelledby="intro-title">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="intro-dot" aria-hidden="true"></span> Sander Puts / Researcher & builder</p>
-    <h1 id="intro-title">Language,<br>put to<br><span>work.</span></h1>
-    <div class="hero-bottom">
-      <p>I’m Sander Puts. I research language technology for healthcare at Maastro Clinic and Maastricht University. Alongside that work, I develop my own products and experiments.</p>
-      <a class="hero-enter" href="#projects" aria-label="Explore the projects"><span aria-hidden="true">↘</span></a>
+<section class="hero" aria-labelledby="name">
+  <div class="wrap">
+    <h1 id="name" aria-label="Sander Puts"><span class="letters" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">d</span><span style="--i:4">e</span><span style="--i:5">r</span> <span style="--i:6">P</span><span style="--i:7">u</span><span style="--i:8">t</span><span style="--i:9">s</span></span></h1>
+    <div class="hero-text">
+      <p>Researcher at Maastro Clinic<br>and Maastricht University</p>
+      <p>I develop language technology that reads clinical text, from radiology reports to patient records. Doctors and medical coders check and correct the result.</p>
+      <p class="hero-now">In my own time I am building <a href="#actuelly">Actuelly</a>, a news app for iPhone.</p>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="art-caption"><span>Language × human judgement</span><span>01—∞</span></div>
-    <img class="language-sculpture" src="{{ '/assets/images/language-sculpture.webp' | relative_url }}" width="1254" height="1254" alt="" fetchpriority="high">
-    <span class="art-seal">Different forms.<br><em>Shared meaning.</em><span>↗</span></span>
-    <p class="art-footer"><span>Study No. 01 / Language in form</span><span>2026</span></p>
-  </div>
-</section>
-<nav class="work-directions" aria-label="Explore the two areas of my work">
-  <a class="direction-clinical" href="#projects"><span class="direction-number">01</span><span><strong>Clinical research</strong><small>Maastro Clinic & Maastricht University</small></span><span aria-hidden="true">↘</span></a>
-  <a class="direction-independent" href="#independent"><span class="direction-number">02</span><span><strong>Independent projects</strong><small>My own products & experiments</small></span><span aria-hidden="true">↘</span></a>
-</nav>
-
-<section id="projects" class="work-section" aria-labelledby="projects-title">
-  <header class="section-intro">
-    <div><p class="section-index">01 / Clinical Data Science</p><h2 id="projects-title">Clinical<br><em>research.</em></h2></div>
-    <p class="section-summary">Research software, demonstrations and tools built for the Clinical Data Science group at Maastro Clinic and Maastricht University. From language technology to keeping up with our research.</p>
-  </header>
-  <div class="collection-label"><span>Research, demonstrations & group tools</span><span>{{ site.data.projects | where: "category", "clinical" | size }} projects ↓</span></div>
-  <div class="projects-stack">
-    {% for project in site.data.projects %}
-    {% if project.category == 'clinical' %}
-    <article id="{{ project.id }}" class="project-card project-{{ project.id }}{% if project.spotlight or project.wide %} project-wide{% endif %}{% if project.spotlight %} project-spotlight{% endif %}" aria-labelledby="{{ project.id }}-title">
-      <div class="project-art" aria-hidden="true"><span class="art-number">0{{ forloop.index }} / Clinical</span>{% include project-art.html id=project.id %}</div>
-      <div class="project-details">
-      <div class="project-meta"><span>{{ project.tag | escape }}</span><span class="status-badge status-{{ project.status | slugify }}">{{ project.status | escape }}</span></div>
-      <div class="project-body">
-        <div class="project-heading">
-          {% if project.spotlight %}<p class="spotlight-label">Latest release / {{ project.release_date | date: "%Y" }}</p>{% endif %}
-          <h3 id="{{ project.id }}-title">{% if project.url %}<a href="{{ project.url }}">{{ project.name | escape }}</a>{% else %}{{ project.name | escape }}{% endif %}</h3>
-          <p class="project-context">{{ project.context | escape }}</p>
-        </div>
-        <div class="project-copy"><p>{{ project.description | escape }}</p>{% if project.note %}<p class="project-note">{{ project.note | escape }}</p>{% endif %}</div>
-      </div>
-      <div class="project-footer">
-        <p class="release-date">{% if project.website_date %}Website published <time datetime="{{ project.website_date }}">{{ project.website_date | date: "%d %b %Y" }}</time><br>{% endif %}{{ project.release_label | escape }}{% if project.release_date %} <time datetime="{{ project.release_date }}">{{ project.release_date | date: "%d %b %Y" }}</time>{% endif %}</p>
-        <div class="project-actions">
-          {% if project.about_url %}<a href="{{ project.about_url }}">About the project <span aria-hidden="true">↗</span></a>{% endif %}
-          {% if project.evaluation_url %}<a href="{{ project.evaluation_url }}">Evaluation <span aria-hidden="true">↗</span></a>{% endif %}
-          {% if project.url %}<a class="project-link" href="{{ project.url }}">{{ project.link_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
-        </div>
-      </div>
-      </div>
-    </article>
-    {% endif %}
-    {% endfor %}
-  </div>
-
-  <aside class="research-foundation" aria-labelledby="thesis-title">
-    <p class="foundation-label">Research foundation<br>PhD thesis</p>
-    <div><h3 id="thesis-title">Harmonized steps</h3><p>My clinical work centres on hybrid human–AI assistants: helping radiologists structure reports and supporting ICD-10 coding, while keeping validation and correction in human hands.</p></div>
-    <a class="arrow-link" href="https://cris.maastrichtuniversity.nl/en/publications/harmonized-steps-orchestrating-healthcare-transformation-with-nat/">Read the thesis <span aria-hidden="true">↗</span></a>
-  </aside>
 </section>
 
-<section id="independent" class="featured-section" aria-labelledby="independent-title">
-  <header class="section-intro"><div><p class="section-index">02 / Personal projects</p><h2 id="independent-title">Independent<br><em>work.</em></h2></div><p class="section-summary">My own products and experiments, developed outside my clinical research role. A space to explore learning, news, technology and future business ideas.</p></header>
-  <div class="collection-label"><span>Built from curiosity</span><span>{{ site.data.projects | where: "category", "independent" | size }} projects ↓</span></div>
-  <div class="independent-grid">
-    {% for project in site.data.projects %}{% if project.category == 'independent' %}
-    <article id="{{ project.id }}" class="independent-card independent-{{ project.id }}" aria-labelledby="{{ project.id }}-title">
-      {% if project.id == 'tieptop' %}<div class="independent-art typing-art" aria-hidden="true"><img src="{{ '/assets/images/tieptop-sculpture.webp' | relative_url }}" width="1536" height="1024" alt="" loading="lazy" decoding="async"><span class="typing-caption">A little practice. A lot of progress. ↗</span></div>{% elsif project.id == 'actuelly' %}<div class="independent-art news-art" aria-hidden="true"><span>Now.</span><span>Next.</span><i>actuelly</i></div>{% else %}<div class="independent-art augment-art" aria-hidden="true"><span>au</span><i>↗</i></div>{% endif %}
-      <div class="independent-content">
-      <p class="eyebrow">{{ project.tag | escape }} · {{ project.status | escape }}</p>
-      <h3 id="{{ project.id }}-title">{% if project.url %}<a href="{{ project.url }}">{{ project.name | escape }}</a>{% else %}{{ project.name | escape }}{% endif %}</h3>
-      <p>{{ project.description | escape }}</p>
-      <p class="release-date">{% if project.website_date %}Website published <time datetime="{{ project.website_date }}">{{ project.website_date | date: "%d %b %Y" }}</time><br>{% endif %}{{ project.release_label | escape }}{% if project.release_date %} <time datetime="{{ project.release_date }}">{{ project.release_date | date: "%d %b %Y" }}</time>{% endif %}</p>
-      {% if project.url %}<a class="arrow-link" href="{{ project.url }}">{{ project.link_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
-      </div>
-    </article>
-    {% endif %}{% endfor %}
-  </div>
-</section>
-
-<section id="project-index" class="index-section" aria-labelledby="index-title">
-  <header class="section-intro"><div><p class="section-index">03 / The index</p><h2 id="index-title">The work.<br>The details.</h2></div><p class="section-summary">Clinical research and independent projects, grouped separately with their status, verified release dates and website publications.</p></header>
-  <div class="overview-wrap">
-    <table class="project-overview">
-      <caption class="sr-only">Project overview with current status, public release dates and website publication dates</caption>
-      <thead><tr><th scope="col">Project / focus</th><th scope="col">Status</th><th scope="col">Release / publication</th></tr></thead>
-      {% assign categories = 'clinical,independent' | split: ',' %}
-      {% for category in categories %}
-      <tbody>
-        <tr class="index-group index-group-{{ category }}"><th colspan="3" scope="rowgroup">{% if category == 'clinical' %}01 / Clinical research <span>Maastro Clinic & Maastricht University</span>{% else %}02 / Independent projects <span>My own products & experiments</span>{% endif %}</th></tr>
-      {% for project in site.data.projects %}{% if project.category == category %}
-        <tr>
-          <th scope="row"><a href="#{{ project.id }}">{{ project.name | escape }} <span aria-hidden="true">↘</span></a><span class="overview-summary">{{ project.summary | escape }}</span></th>
-          <td><span class="status-badge status-{{ project.status | slugify }}">{{ project.status | escape }}</span></td>
-          <td>{% if project.release_date %}<time datetime="{{ project.release_date }}">{{ project.release_date | date: "%d %b %Y" }}</time>{% elsif project.website_date %}<span class="date-pending">Website published</span><br><time datetime="{{ project.website_date }}">{{ project.website_date | date: "%d %b %Y" }}</time>{% elsif project.status == 'Live' %}<span class="date-pending">Date unconfirmed</span>{% else %}<span class="date-pending">To be announced</span>{% endif %}</td>
-        </tr>
+<div class="wrap">
+  <section id="work" class="section screen" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    {%- comment -%} Only projects that visitors can open are listed; the rest stay in _data/projects.yml. {%- endcomment -%}
+    <ul class="cards">
+      {% for project in site.data.projects %}{% if project.category == 'clinical' and project.url %}
+      <li>
+        <h3><a href="{{ project.url }}">{{ project.name | escape }}</a></h3>
+        <p>{{ project.description | escape }}</p>
+        <p class="card-meta">{{ project.status | escape }}{% if project.release_date %}<time datetime="{{ project.release_date }}">{{ project.release_date | date: "%b %Y" }}</time>{% endif %}</p>
+      </li>
       {% endif %}{% endfor %}
-      </tbody>
-      {% endfor %}
-    </table>
-  </div>
-  <p class="release-note">Dates mark verified public releases or demo publications. Website dates are labelled separately and do not indicate an app release. Unannounced and unconfirmed dates are shown explicitly.</p>
+    </ul>
+  </section>
 
-</section>
+</div>
 
-<section id="writing" class="writing-section" aria-labelledby="writing-title">
-  <header class="section-intro"><div><p class="section-index">04 / Writing</p><h2 id="writing-title">Field notes.</h2></div><a class="arrow-link" href="{{ '/blog/' | relative_url }}">All notes <span aria-hidden="true">→</span></a></header>
-  {% if site.posts.size > 0 %}
-  <ul class="post-list">{% for post in site.posts limit: 5 %}<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span aria-hidden="true">↗</span></li>{% endfor %}</ul>
-  {% else %}<p>First note coming soon.</p>{% endif %}
-</section>
-
-<section id="about" class="about-section" aria-labelledby="about-title">
-  <div><p class="section-index">05 / About</p><h2 id="about-title">Curious by nature.<br><em>Practical by design.</em></h2></div>
-  <div class="about-copy">
-    <p>My work sits where language, healthcare and AI meet. At Clinical Data Science, I build intelligent assistants for clinical workflows. Outside that work, I’m building TiepTop and Actuelly as independent projects and shaping the direction for Augible.</p>
-    <nav class="profile-links" aria-label="Profiles">
-      <a href="https://www.clinicaldatascience.nl/sander-puts">CDS profile ↗</a>
-      <a href="https://github.com/putssander">GitHub ↗</a>
-      <a href="https://huggingface.co/sander-puts">Hugging Face ↗</a>
-      <a href="https://scholar.google.com/citations?user=NxRF8PIAAAAJ&amp;hl=en">Scholar ↗</a>
-      <a href="https://orcid.org/0000-0003-4148-1755">ORCID ↗</a>
-      <a href="https://www.linkedin.com/in/sander-puts-66070557/">LinkedIn ↗</a>
-      <a href="https://cris.maastrichtuniversity.nl/en/publications/harmonized-steps-orchestrating-healthcare-transformation-with-nat/">Research output ↗</a>
-    </nav>
+{% assign featured = site.data.projects | where: "featured", true | first %}
+<section class="feature" aria-labelledby="feature-title">
+  {%- comment -%} Links land here: at the end of the scroll effect, where the logo and text are complete. {%- endcomment -%}
+  <span id="{{ featured.id }}" class="feature-anchor"></span>
+  <div class="feature-stage">
+    <div class="wrap">
+      <h2 id="feature-title" aria-label="{{ featured.name | escape }}">{% include actuelly-wordmark.svg %}</h2>
+      <div class="feature-text">
+        <p>My own project</p>
+        <div>
+          <p>{{ featured.summary | escape }}</p>
+          <p class="feature-detail">{{ featured.description | escape }}</p>
+        {% if featured.detail %}<p class="feature-detail">{{ featured.detail | escape }}</p>{% endif %}
+          <a class="button" href="{{ featured.url }}">{{ featured.link_label | escape }}</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<div class="wrap">
+  <section id="independent" class="section screen-shared" aria-labelledby="independent-title">
+    <h2 id="independent-title">Other projects</h2>
+    <ul class="cards">
+      {% for project in site.data.projects %}{% if project.category == 'independent' and project.url and project.featured != true %}
+      <li>
+        <h3><a href="{{ project.url }}">{{ project.name | escape }}</a></h3>
+        <p>{{ project.description | escape }}</p>
+        <p class="card-meta">{{ project.status | escape }}{% if project.release_date %}<time datetime="{{ project.release_date }}">{{ project.release_date | date: "%b %Y" }}</time>{% endif %}</p>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+</div>
+
+<script>
+// The letters of the name thin out near the cursor. Mouse only, and off when reduced motion is requested.
+(async () => {
+  const name = document.querySelector('.letters');
+  if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+  await document.fonts.ready;
+  await Promise.allSettled(name.getAnimations({ subtree: true }).map(a => a.finished));
+  const letters = [...name.children];
+  const size = parseFloat(getComputedStyle(name).fontSize);
+  const base = Number(getComputedStyle(name).fontWeight);
+  // Lock each letter to its own width, so neighbours stay in place when it thins.
+  const widths = letters.map(l => l.getBoundingClientRect().width / size);
+  letters.forEach((l, i) => { l.style.width = widths[i] + 'em'; });
+  name.classList.add('is-live');
+  name.addEventListener('pointermove', e => {
+    const reach = name.offsetWidth / 4;
+    for (const l of letters) {
+      const r = l.getBoundingClientRect();
+      const near = Math.max(0, 1 - Math.abs(e.clientX - r.left - r.width / 2) / reach);
+      l.style.fontWeight = Math.round(base - (base - 100) * near);
+    }
+  });
+  name.addEventListener('pointerleave', () => letters.forEach(l => { l.style.fontWeight = ''; }));
+})();
+</script>

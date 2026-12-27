@@ -1,0 +1,13 @@
+<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365.45 391" aria-hidden="true">
+  <!-- Clean redraw of the traced wordmark on actuelly.com, so it stays smooth when enlarged. The "a" is the drawing from the Actuelly app icon. -->
+  <g fill="#fff" fill-rule="evenodd" transform="translate(40 40)">
+    <path transform="translate(.1 59.6) scale(.802 .7934)" d="M190 0H256V225H190V202C169 217 144 226 117 226C51 226 0 178 0 114C0 50 50 0 116 0C144 0 170 8 190 22Z M120 40C88 40 65 63 65 92C65 123 89 146 121 146C119 165 102 184 78 194C135 197 177 154 177 108C177 68 155 40 120 40Z"/>
+    <path d="M407.7 132A97.5 89.65 0 1 0 407.4 167.3H351.9A44.5 44 0 1 1 352.7 132Z"/>
+    <path d="M404.5 63H430.5V12H484.5V63H527.3V107H484.5V175C484.5 189 490 193.8 504 193.8C513 193.8 520 192.6 527.3 191.4V235C518 238 505 239 494 239C452 239 430.5 224 430.5 189V107H404.5Z"/>
+    <path d="M539.5 63H595.4V157C595.4 182 605 195.5 627 195.5C650 195.5 663.3 179 663.3 155V63H718.5V238H663.5V216C651 232 636 240 614 240C567 240 539.5 213 539.5 165Z"/>
+    <path d="M916.4 163H779.3A43.5 47 0 0 0 856.9 176H913.3A95.8 90.1 0 1 1 916.4 163ZM780.5 129A44.7 48.7 0 0 1 861.5 129Z"/>
+    <path d="M926.5 .2H981.3V238H926.5ZM994.5 .2H1049.3V238H994.5Z"/>
+    <path d="M1055.3 63H1119.1L1167.2 165.5L1218.5 63H1285.5L1202.9 220C1171 281 1150 311 1088 311H1078.7V262.8H1089C1110 262.8 1118 256 1130.5 227Z"/>
+  </g>
+  <rect class="wordmark-line" x="788" y="299" width="147" height="16" rx="3.2" fill="#FF7E70"/>
+</svg>

@@ -12,15 +12,15 @@
   release_date: "2026-11-06"
   release_label: Demo released
   release_source: "GitHub Pages: first successful deployment, 2026-11-06T17:00:22Z; deployment 7605749756, job 128025615631."
-  spotlight: true
   summary: Prepare a cancer-in-pregnancy case with guidelines and comparable earlier decisions.
   description: >-
-    A research workspace that structures a request, checks cervical staging against
-    cited rules, and compares the case with earlier tumour-board discussions.
-    A printable board brief brings together guideline options, supporting quotes
-    and unresolved questions. The board writes the advice.
+    Cancer during pregnancy is rare, and guidelines are general. This workspace
+    helps an advisory board prepare a case: it structures the request, checks
+    cervical cancer staging against cited rules and finds comparable earlier
+    decisions. The board writes the advice. Fictional cases, not clinically
+    validated.
   note: Fictional requests and paraphrased earlier cases. Technical demonstration; not clinically validated.
-  link_label: Explore the demo
+  link_label: Open the demo
 
 - id: metaphor-discovery
   name: Metaphor Discovery
@@ -34,10 +34,11 @@
   release_source: "GitHub Pages: first successful deployment, 2026-08-28T09:46:20Z; deployment 6139083524, job 98814235114."
   summary: Find and review the metaphors people use to describe illness.
   description: >-
-    Software proposes and ranks candidate expressions; researchers and patient
-    advisors review them. Built toward a multilingual Metaphor Menu, starting
-    with Danish, as part of the 4D PICTURE project.
-  link_label: Explore the demo
+    Finds the images people use to talk about illness, such as a journey, a fight or
+    an unwelcome lodger. One model proposes expressions, a second checks them, and
+    people decide what belongs. Part of the 4D PICTURE project, starting with
+    Danish.
+  link_label: Open the demo
 
 - id: trialschema
   name: TrialSchema
@@ -51,9 +52,9 @@
   release_source: "GitHub Pages: first successful deployment job 76996670948, completed 2026-05-20T15:41:34Z; deployment 4758259901."
   summary: Structure trial criteria for patient eligibility matching.
   description: >-
-    Import clinical trials from Excel, CSV or JSON, normalise their eligibility
-    criteria for language models, and review the results in the browser.
-    No backend or telemetry.
+    Turns the eligibility criteria of clinical trials into structured data that
+    language models can use to match patients. Load trials from Excel, CSV or JSON,
+    review each criterion and export the result. No backend, no telemetry.
   link_label: Open TrialSchema
 
 - id: medmorf
@@ -68,9 +69,9 @@
   release_source: "GitHub Pages: first successful deployment job 53889137092, completed 2025-10-28T16:48:39Z (run 18881888973, deployment 3218896314)."
   summary: Translate, anonymise and summarise medical documents on your device.
   description: >-
-    Browser-based tools for medical documents, including translation,
-    anonymisation, summarisation and transcription. Document processing stays
-    on the device, with results available for human review.
+    Translates, anonymises, summarises and transcribes medical documents in the
+    browser, with models that run on the device itself. Files never leave the
+    device, and every result is there for a person to review.
   link_label: Open Medmorf
 
 - id: sieve
@@ -85,14 +86,11 @@
   release_source: "GitHub Pages: first successful deployment, 2026-11-03T16:08:12Z; deployment 7523944884 in putssander/sieve."
   summary: Step-by-step guidance for literature reviews with frontier AI models.
   description: >-
-    Guides a systematic or scoping review in eight steps, from question to
-    evidence table, and shows how to use frontier models such as ChatGPT and
-    Claude at each step: protocol, search and database translations,
-    deduplication, screening, data extraction and a PRISMA report. Every AI
-    answer comes with quotes that are checked against the papers, and the
-    researcher decides. Project data stays in the browser.
+    Guides a literature review in eight steps, from question to PRISMA report. AI
+    can help along the way, its answers come with quotes that are checked against
+    the papers, and the researcher decides. Methods are still being validated.
   note: Work in progress. Methods and features are still being validated; the Methods & guidance page shows what is covered and what is not.
-  link_label: Explore Sieve
+  link_label: Open Sieve
 
 - id: cei-trace
   name: CEI-Trace
@@ -114,17 +112,15 @@
   status: Live
   category: clinical
   context: Built for the Clinical Data Science group
-  wide: true
   release_date: "2026-10-21"
   release_label: Released
   release_source: "GitHub Pages: first successful deployment, 2026-10-21T08:45:54Z; deployment 7221712602, job 119126636061 in MaastrichtU-CDS/pubpulse."
-  summary: Follow our research group's publications, authorship statistics and weekly digest.
+  summary: Follow our research group’s publications, authorship statistics and weekly digest.
   description: >-
-    A publication tracker I built for the Clinical Data Science group. Collects
-    papers from OpenAlex, with researcher and publication filters, authorship
-    statistics and a searchable library. Weekly email and Teams digests, plus
-    an RSS feed, help the group keep up with new research.
-  link_label: Explore PubPulse
+    Keeps the Clinical Data Science group up to date with its own research. It
+    collects publications from OpenAlex, shows authorship statistics and sends a
+    weekly digest by email and Teams.
+  link_label: Open PubPulse
 
 - id: tieptop
   name: TiepTop
@@ -134,28 +130,29 @@
   category: independent
   context: Independent project
   release_label: Release date unconfirmed
-  summary: Build typing skills with lessons, real news and friendly competition.
+  summary: A Dutch typing platform with step-by-step lessons and practice on real news.
   description: >-
-    A Dutch typing platform that turns practice into play. Learn the keyboard
-    step by step, practise with real news, challenge friends and follow your
-    speed and progress over time.
+    Teaches touch typing in Dutch, step by step. Players practise on real news,
+    challenge friends and follow their speed and progress over time.
   link_label: Try TiepTop
 
 - id: actuelly
   name: Actuelly
   url: https://actuelly.com
-  tag: iPhone & Mac app
+  tag: iPhone app
   status: Coming soon
   category: independent
   context: Independent project
   release_label: App release to be announced
   website_date: "2026-08-31"
   website_source: "Repository deployment note dated 2026-08-31 explicitly confirms the Actuelly teaser live on actuelly.com. Earlier July deployments were branded Interpretour; this is not an app-release date."
-  summary: A new way to read the news on iPhone and Mac.
+  featured: true
+  summary: A new way to read the news, coming soon for iPhone.
+  detail: Comes with a browser plugin for adding bookmarks.
   description: >-
-    A personal news project exploring a new way to read the news,
-    coming to iPhone and Mac.
-  link_label: Visit Actuelly
+    Actuelly helps you follow the sources you trust, understand what matters, and
+    share it with others. Every story links back to its publisher.
+  link_label: Join the test list
 
 - id: augible
   name: Augible
@@ -164,7 +161,7 @@
   status: In development
   context: Independent work
   release_label: Release to be announced
-  summary: A direction for independent products that extend human skills with AI.
+  summary: Planned tools that combine human skill and judgement with AI.
   description: >-
     Hybrid human–AI tools that extend what people can do, with human skill
     and judgement at the centre. A direction for future independent products.

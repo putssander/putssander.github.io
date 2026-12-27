@@ -2,20 +2,18 @@
 layout: default
 title: Notes
 ---
-<section>
-  <p class="section-kicker">Research, process, and experiments</p>
-  <h1 class="section-title">Field notes.</h1>
+<section class="page wrap">
+  <h1>Notes</h1>
   {% if site.posts.size > 0 %}
   <ul class="post-list">
     {% for post in site.posts %}
     <li>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <span aria-hidden="true">↗</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
     </li>
     {% endfor %}
   </ul>
   {% else %}
-  <p class="empty-note">First note coming soon.</p>
+  <p>No notes published yet.</p>
   {% endif %}
 </section>
