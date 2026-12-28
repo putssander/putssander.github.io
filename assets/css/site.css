@@ -9,7 +9,13 @@
   --gutter: clamp(22px, 4vw, 56px);
   --text-width: min(1344px, 100vw - 2 * var(--gutter));
   --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  /* Full screens run on behind the mobile browser bars; --bars is the part they may cover, kept free of text. */
+  --bars: 0px;
+  --screen: 100vh;
 }
+@supports (height: 100svh) { :root { --bars: calc(100lvh - 100svh); --screen: 100lvh; } }
+/* iPhone and iPad: Safari's floating bar shows the page underneath, beyond what 100lvh reports. */
+@supports (height: 100svh) and (-webkit-touch-callout: none) { :root { --bars: calc(100lvh - 100svh + 80px); --screen: calc(100lvh + 80px); } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 /* The page itself is dark, so overscroll and the mobile browser bars match the first screen and footer. */
@@ -32,7 +38,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .site-name { margin-right: auto; }
 .home .site-header { position: absolute; inset: 0 0 auto; }
 
-.hero { display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; padding-block: 120px clamp(36px, 5vw, 64px); background: var(--dark); color: var(--light); }
+.hero { display: flex; align-items: flex-end; min-height: var(--screen); padding-block: 120px calc(clamp(36px, 5vw, 64px) + var(--bars)); background: var(--dark); color: var(--light); }
 /* Sized so the name spans the full text width. */
 .hero h1 { margin-left: -.045em; font-size: calc(var(--text-width) / 5.14); font-weight: 500; line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
 .letters { display: block; width: fit-content; }
@@ -44,9 +50,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .section { padding-block: clamp(64px, 8vw, 104px); }
 /* On the homepage every stop fills the display. The last one is shared by the other projects and the contact block. */
-.screen { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; }
-.screen-shared { display: flex; flex-direction: column; justify-content: center; min-height: 62vh; min-height: 62svh; }
-.home .site-footer { display: flex; align-items: center; min-height: 38vh; min-height: 38svh; }
+.screen { display: flex; flex-direction: column; justify-content: center; min-height: var(--screen); }
+.screen-shared { display: flex; flex-direction: column; justify-content: center; min-height: 62vh; min-height: 62lvh; }
+.home .site-footer { display: flex; align-items: center; min-height: 38vh; min-height: 38lvh; }
 .section h2 { margin-bottom: 28px; font-size: clamp(36px, 4.4vw, 60px); letter-spacing: -.045em; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; }
 .cards li { position: relative; display: flex; flex-direction: column; padding-top: 18px; border-top: 1px solid var(--dark); }
@@ -59,7 +65,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 /* The featured project, shown in its own branding: black, white wordmark. */
 .feature { --logo: min(1000px, 1.06 * var(--text-width)); position: relative; background: #050505; color: #fff; }
-.feature-stage { display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding-block: 72px; }
+.feature-stage { display: flex; align-items: center; min-height: var(--screen); padding-block: 72px calc(72px + var(--bars)); }
 .feature-anchor { position: absolute; top: 0; }
 .feature h2 { position: relative; width: var(--logo); aspect-ratio: 1365.45 / 391; margin-left: calc(var(--logo) * -.029); }
 .wordmark { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
@@ -119,6 +125,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   /* Scrolling settles on full screens. Sections taller than the display still scroll freely. */
   html:has(.home) { scroll-snap-type: y mandatory; }
   .hero, .screen, .feature, .screen-shared { scroll-snap-align: start; }
+  .home .site-footer { scroll-snap-align: end; }
 }
 
 /* Actuelly: the stage stays pinned while the view pulls back from the quotation mark
@@ -128,9 +135,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @keyframes draw { from { transform: scaleX(0); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
-    .feature { height: 280vh; height: 280svh; view-timeline: --feature; }
-    .feature-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; padding-block: 0; overflow: hidden; }
-    .feature-anchor { top: auto; bottom: 0; height: 100vh; height: 100svh; }
+    .feature { height: calc(180vh + var(--screen)); view-timeline: --feature; }
+    .feature-stage { position: sticky; top: 0; height: var(--screen); min-height: 0; padding-block: 0 var(--bars); overflow: hidden; }
+    .feature-anchor { top: auto; bottom: 0; height: var(--screen); }
     .wordmark, .wordmark-line, .feature-text { animation: linear both; animation-timeline: --feature; }
     .wordmark { animation-name: pull-back; animation-timing-function: cubic-bezier(.3, .55, .4, 1); animation-range: contain 4% contain 62%; }
     .wordmark-line { transform-box: fill-box; transform-origin: left; animation-name: draw; animation-range: contain 56% contain 74%; }
