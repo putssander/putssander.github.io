@@ -1,8 +1,8 @@
 title: Sander Puts
-tagline: Natural language processing for clinical text
+tagline: Natural language processing for medical text
 description: >-
   Sander Puts is a researcher at Maastro Clinic and Maastricht University who
-  develops and validates natural language processing for clinical text.
+  develops and validates natural language processing for medical text.
   Research software, independent projects and contact details.
 url: "https://sanderputs.com"
 author:
@@ -12,7 +12,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/images/og-v4.png
+      image: /assets/images/og-v5.png
 
 permalink: /blog/:year/:month/:title/
 
