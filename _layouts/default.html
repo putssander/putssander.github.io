@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#10171c">
   {% seo %}
   <link rel="preload" href="{{ '/assets/fonts/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body{% if page.url == '/' %} class="home"{% endif %}>
@@ -24,11 +25,59 @@
     {{ content }}
   </main>
 
+  {%- capture large %}<a href="https://www.linkedin.com/in/sander-puts-66070557/">LinkedIn</a> <a href="https://github.com/putssander">GitHub</a> <a href="https://orcid.org/0000-0003-4148-1755">ORCID</a>{% endcapture %}
+  {%- capture small %}<a href="https://www.clinicaldatascience.nl/sander-puts">Clinical Data Science</a> <a href="https://scholar.google.com/citations?user=NxRF8PIAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://huggingface.co/sander-puts">Hugging Face</a>{% endcapture %}
+  {%- assign rows = "" | split: "" | push: large | push: small %}
   <footer id="contact" class="site-footer">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p class="footer-links"><a href="https://www.clinicaldatascience.nl/sander-puts">Clinical Data Science</a> <a href="https://scholar.google.com/citations?user=NxRF8PIAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://orcid.org/0000-0003-4148-1755">ORCID</a> <a href="https://github.com/putssander">GitHub</a> <a href="https://huggingface.co/sander-puts">Hugging Face</a> <a href="https://www.linkedin.com/in/sander-puts-66070557/">LinkedIn</a></p>
+    <h2 class="wrap">Contact</h2>
+    <div class="ticker">
+      {% for row in rows %}
+      <div class="ticker-track">
+        <p>{{ row }}</p>
+        {%- comment -%} The copies keep the row filled. They are there to look at and click, not for keyboards and screen readers. {%- endcomment -%}
+        {% for copy in (1..3) %}<p aria-hidden="true">{{ row | replace: '<a ', '<a tabindex="-1" ' }}</p>{% endfor %}
+      </div>
+      {% endfor %}
     </div>
   </footer>
+  <script>
+  // The contact strip speeds up while the page scrolls and holds still under a finger or the keyboard.
+  (() => {
+    const strip = document.querySelector('.ticker');
+    const runs = [...strip.children].flatMap(row => row.getAnimations());
+    strip.addEventListener('focusout', () => { strip.scrollLeft = 0; });
+    if (!runs.length) return;
+    let last = scrollY, rate = 1, busy = false;
+    const calm = () => {
+      rate += (1 - rate) * .05;
+      if (rate < 1.02) { rate = 1; busy = false; }
+      runs.forEach(run => { run.playbackRate = rate; });
+      if (busy) requestAnimationFrame(calm);
+    };
+    addEventListener('scroll', () => {
+      rate = Math.min(7, Math.max(rate, 1 + Math.abs(scrollY - last) / 8));
+      last = scrollY;
+      if (!busy) { busy = true; requestAnimationFrame(calm); }
+    }, { passive: true });
+    // Swiping or dragging moves the strip by hand; a drag does not open a link.
+    let from = null, dragged = 0;
+    strip.addEventListener('pointerdown', e => { from = e.clientX; dragged = 0; strip.classList.add('is-held'); });
+    addEventListener('pointermove', e => {
+      if (from === null) return;
+      const step = e.clientX - from;
+      from = e.clientX;
+      dragged += Math.abs(step);
+      for (const run of runs) {
+        const { duration, direction } = run.effect.getTiming();
+        const way = direction === 'reverse' ? 1 : -1;
+        const time = run.currentTime + way * step / (run.effect.target.offsetWidth / 4) * duration;
+        run.currentTime = (time % duration + duration) % duration;
+      }
+    });
+    for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { from = null; strip.classList.remove('is-held'); });
+    strip.addEventListener('dragstart', e => e.preventDefault());
+    strip.addEventListener('click', e => { if (dragged > 8) e.preventDefault(); });
+  })();
+  </script>
 </body>
 </html>
