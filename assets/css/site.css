@@ -62,7 +62,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .section h2 { margin-bottom: 20px; font: 400 18px/1.5 var(--sans); letter-spacing: 0; color: var(--muted); }
 /* Projects as an index of names. Pointing at one makes it wide and black. */
 .index li { position: relative; display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 0 40px; align-items: center; padding-block: 11px; border-top: 1px solid var(--dark); }
-.index h3 { font: 640 clamp(40px, 4.7vw, 68px)/1 var(--display); font-stretch: 70%; letter-spacing: -.015em; white-space: nowrap; }
+.index h3 { font: 640 clamp(32px, 4.7vw, 68px)/1 var(--display); font-stretch: 70%; letter-spacing: -.015em; white-space: nowrap; }
 .index h3 a { text-decoration: none; }
 .index h3 a::after { content: ""; position: absolute; inset: 0; }
 .index p { font-size: 15px; line-height: 1.45; text-wrap: pretty; }
@@ -128,6 +128,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   .index:has(li:hover) li:not(:hover) { opacity: .3; }
   .ticker:has(a:hover) a:not(:hover) { opacity: .3; }
   .index li:hover h3 { font-stretch: 100%; font-weight: 900; }
+  /* Long names widen less, so they stay clear of the description. */
+  .index li:hover h3.is-long { font-stretch: 82%; }
 }
 
 /* Type in motion: weight and spacing settle into place, using the variable font axes. */

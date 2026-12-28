@@ -23,7 +23,7 @@ layout: default
     <ul class="index">
       {% for project in site.data.projects %}{% if project.category == 'clinical' and project.url %}
       <li>
-        <h3><a href="{{ project.url }}">{{ project.name | escape }}</a></h3>
+        <h3{% if project.name.size > 18 %} class="is-long"{% endif %}><a href="{{ project.url }}">{{ project.name | escape }}</a></h3>
         <p>{{ project.description | escape }}</p>
         <p class="card-meta">{{ project.status | escape }}{% if project.release_date %}<time datetime="{{ project.release_date }}">{{ project.release_date | date: "%b %Y" }}</time>{% endif %}</p>
       </li>
@@ -58,7 +58,7 @@ layout: default
     <ul class="index">
       {% for project in site.data.projects %}{% if project.category == 'independent' and project.url and project.featured != true %}
       <li>
-        <h3><a href="{{ project.url }}">{{ project.name | escape }}</a></h3>
+        <h3{% if project.name.size > 18 %} class="is-long"{% endif %}><a href="{{ project.url }}">{{ project.name | escape }}</a></h3>
         <p>{{ project.description | escape }}</p>
         <p class="card-meta">{{ project.status | escape }}{% if project.release_date %}<time datetime="{{ project.release_date }}">{{ project.release_date | date: "%b %Y" }}</time>{% endif %}</p>
       </li>
