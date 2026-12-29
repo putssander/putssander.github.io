@@ -1,11 +1,10 @@
 <script>
-// The portrait swells under the pointer, like the letters beside it, and springs back afterwards.
-(() => {
-  const svg = document.querySelector('.portrait'), path = svg?.querySelector('path');
-  if (!path || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+// The portrait and the Actuelly wordmark swell under the pointer, like the letters of the name, and spring back afterwards.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const svg of document.querySelectorAll('[data-swell]')) {
+  const path = svg.querySelector('path');
   // Every second part is a number; x and y alternate.
   const parts = path.getAttribute('d').split(/(-?\d+(?:\.\d+)?)/), rest = parts.map(Number);
-  const swell = .3, reach = 46;
+  const swell = Number(svg.dataset.swell), reach = Number(svg.dataset.reach);
   const at = { x: 0, y: 0 }, to = { x: 0, y: 0 };
   let size = 0, speed = 0, goal = 0, running = false;
   const draw = () => {
@@ -36,5 +35,5 @@
     start();
   });
   for (const type of ['pointerleave', 'pointerup', 'pointercancel']) svg.addEventListener(type, () => { goal = 0; start(); });
-})();
+}
 </script>

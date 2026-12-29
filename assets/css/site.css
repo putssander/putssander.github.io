@@ -5,6 +5,7 @@
 :root {
   --dark: #10171c;
   --light: #f3f5f5;
+  --marker: #aaff14;
   --muted: #55616a;
   --muted-on-dark: #a7b2ba;
   --line: #cfd6d9;
@@ -73,18 +74,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .index p:not(.card-meta) { grid-area: 1 / 2 / span 2; }
 .index .card-meta { display: flex; gap: 14px; color: var(--muted); }
 
-/* The featured project, shown in its own branding: black, white wordmark. */
-.feature { --logo: min(1000px, 1.06 * var(--text-width)); position: relative; background: #050505; color: #fff; }
+/* The featured project, in highlighter green, with the wordmark as wide as the page allows and its own coral line. */
+@media (color-gamut: p3) { :root { --marker: color(display-p3 .68 1 .1); } }
+.feature { --logo: min(1.06 * var(--text-width), max(320px, (100vh - 340px) * 3.49)); position: relative; background: var(--marker); color: var(--dark); }
 .feature-stage { display: flex; align-items: center; min-height: var(--screen); padding-block: 72px calc(72px + var(--bars)); }
 .feature-anchor { position: absolute; top: 0; }
 .feature h2 { position: relative; width: var(--logo); aspect-ratio: 1365.45 / 391; margin-left: calc(var(--logo) * -.029); }
-.wordmark { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
+.wordmark { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; overflow: visible; fill: var(--dark); touch-action: pan-y; }
+.wordmark-line { fill: #ff7e70; }
 .feature-text { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; margin-top: clamp(28px, 5vw, 64px); }
-.feature-lead { font-size: clamp(24px, 2.7vw, 38px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
-.feature-text div p { max-width: 52ch; color: #b5b5b5; }
+.feature-lead { font: 850 clamp(40px, 4.3vw, 74px)/.94 var(--display); font-stretch: 72%; letter-spacing: -.01em; text-wrap: balance; }
+.feature-text div p { max-width: 52ch; }
 .feature-text div p + p { margin-top: 12px; }
-.button { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 6px; background: #fff; color: #050505; font-weight: 600; text-decoration: none; }
-.button:hover { background: #dcdcdc; }
+.button { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 6px; background: var(--dark); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: #2a353c; }
 
 .site-footer { padding-block: clamp(56px, 7vw, 96px); background: var(--dark); color: var(--light); }
 .site-footer h2 { font: 400 18px/1.5 var(--sans); color: var(--muted-on-dark); }
