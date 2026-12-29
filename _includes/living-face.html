@@ -1,0 +1,40 @@
+<script>
+// The portrait swells under the pointer, like the letters beside it, and springs back afterwards.
+(() => {
+  const svg = document.querySelector('.portrait'), path = svg?.querySelector('path');
+  if (!path || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Every second part is a number; x and y alternate.
+  const parts = path.getAttribute('d').split(/(-?\d+(?:\.\d+)?)/), rest = parts.map(Number);
+  const swell = .3, reach = 46;
+  const at = { x: 0, y: 0 }, to = { x: 0, y: 0 };
+  let size = 0, speed = 0, goal = 0, running = false;
+  const draw = () => {
+    for (let i = 1; i < parts.length; i += 4) {
+      const x = rest[i], y = rest[i + 2], dx = x - at.x, dy = y - at.y;
+      const push = size * Math.exp(-(dx * dx + dy * dy) / (reach * reach));
+      parts[i] = (x + dx * push).toFixed(1);
+      parts[i + 2] = (y + dy * push).toFixed(1);
+    }
+    path.setAttribute('d', parts.join(''));
+  };
+  const frame = () => {
+    speed = (speed + (goal - size) * .07) * .8;
+    size += speed;
+    at.x += (to.x - at.x) * .16;
+    at.y += (to.y - at.y) * .16;
+    running = Math.abs(goal - size) + Math.abs(speed) > .0008 || (goal > 0 && Math.hypot(to.x - at.x, to.y - at.y) > .05);
+    if (!running) size = goal;
+    draw();
+    if (running) requestAnimationFrame(frame);
+  };
+  const start = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  svg.addEventListener('pointermove', e => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    to.x = p.x; to.y = p.y;
+    if (Math.abs(size) < .01) { at.x = p.x; at.y = p.y; }
+    goal = swell;
+    start();
+  });
+  for (const type of ['pointerleave', 'pointerup', 'pointercancel']) svg.addEventListener(type, () => { goal = 0; start(); });
+})();
+</script>
