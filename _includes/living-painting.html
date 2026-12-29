@@ -1,0 +1,75 @@
+<script>
+// The painted portrait swells under the pointer, like the letters of the name, and springs back afterwards.
+// The picture itself stays an ordinary image; a canvas takes over only while it moves.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const box of document.querySelectorAll('[data-bulge]')) {
+  const img = box.querySelector('img'), canvas = document.createElement('canvas');
+  const at = { x: 0, y: 0 }, to = { x: 0, y: 0 };
+  let gl, place, power, ratio, size = 0, speed = 0, goal = 0, running = false, failed = false;
+  const setUp = () => {
+    gl = canvas.getContext('webgl', { premultipliedAlpha: true });
+    if (!gl) return false;
+    const program = gl.createProgram();
+    for (const [type, code] of [
+      [gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = vec2(p.x, 1. - p.y); gl_Position = vec4(p * 2. - 1., 0., 1.); }'],
+      [gl.FRAGMENT_SHADER, `precision highp float; varying vec2 v; uniform sampler2D paint; uniform vec2 at; uniform float power, ratio;
+        void main() {
+          vec2 far = (v - at) * vec2(1., ratio), from = far;
+          for (int i = 0; i < 6; i++) from = far / (1. + power * exp(-dot(from, from) / .042));
+          gl_FragColor = texture2D(paint, at + from / vec2(1., ratio));
+        }`],
+    ]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, code); gl.compileShader(shader); gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    const corner = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(corner);
+    gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+    [place, power, ratio] = ['at', 'power', 'ratio'].map(name => gl.getUniformLocation(program, name));
+    canvas.addEventListener('webglcontextlost', () => { failed = true; rest(); });
+    return true;
+  };
+  const rest = () => { img.style.opacity = ''; canvas.remove(); };
+  const draw = () => {
+    const r = box.getBoundingClientRect(), scale = Math.min(devicePixelRatio, 2), w = Math.round(r.width * scale), h = Math.round(r.height * scale);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(place, at.x, at.y); gl.uniform1f(power, size); gl.uniform1f(ratio, h / w);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!canvas.isConnected) { box.append(canvas); img.style.opacity = 0; }
+  };
+  const frame = () => {
+    if (failed) return;
+    speed = (speed + (goal - size) * .07) * .8;
+    size += speed;
+    at.x += (to.x - at.x) * .16;
+    at.y += (to.y - at.y) * .16;
+    running = Math.abs(goal - size) + Math.abs(speed) > .0008 || (goal > 0 && Math.hypot(to.x - at.x, to.y - at.y) > .0005);
+    if (!running) size = goal;
+    if (running || goal > 0) draw(); else rest();
+    if (running) requestAnimationFrame(frame);
+  };
+  const start = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  const press = e => {
+    if (failed || !img.complete || !img.naturalWidth) return;
+    if (!gl && !setUp()) { failed = true; return; }
+    const r = box.getBoundingClientRect();
+    to.x = (e.clientX - r.left) / r.width; to.y = (e.clientY - r.top) / r.height;
+    if (Math.abs(size) < .01) { at.x = to.x; at.y = to.y; }
+    goal = .32;
+    // A tap is over at once, so it gets a push of its own.
+    if (e.type === 'pointerdown') speed = Math.max(speed, .09);
+    start();
+  };
+  for (const type of ['pointermove', 'pointerdown']) box.addEventListener(type, press);
+  for (const type of ['pointerleave', 'pointerup', 'pointercancel']) box.addEventListener(type, () => { goal = 0; start(); });
+}
+</script>
