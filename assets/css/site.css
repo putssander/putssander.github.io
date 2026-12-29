@@ -5,7 +5,6 @@
 :root {
   --dark: #10171c;
   --light: #f3f5f5;
-  --marker: #aaff14;
   --muted: #55616a;
   --muted-on-dark: #a7b2ba;
   --line: #cfd6d9;
@@ -43,11 +42,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .home .site-header { position: absolute; z-index: 1; inset: 0 0 auto; }
 
 .hero { display: flex; align-items: flex-end; min-height: var(--screen); padding-block: 120px calc(clamp(36px, 5vw, 64px) + var(--bars)); background: var(--dark); color: var(--light); }
-/* The name in two rows, the text below it and the portrait beside it: only the light on the face, in the colour of the letters.
+/* The name in two rows, the text below it and the portrait beside it: an engraving in the colour of the letters.
    The script in _includes/living-type.html divides the width of each row over its letters. */
 .hero { --left: max(var(--gutter), (100vw - 1344px) / 2); --panel: 36vw; --w: calc(100vw - var(--left) - var(--panel) - clamp(28px, 3.6vw, 56px)); --free: calc(100vh - 330px); position: relative; }
 .hero .wrap { width: var(--w); margin-left: var(--left); }
-.portrait { position: absolute; right: 0; bottom: calc(var(--bars) + 40px); width: var(--panel); height: min(100vh - 130px, 1.25 * var(--panel)); fill: var(--light); touch-action: pan-y; }
+.portrait { --size: min(var(--panel), .8 * (100vh - 110px)); position: absolute; right: calc((var(--panel) - var(--size)) / 2); bottom: calc(var(--bars) + 24px); width: var(--size); touch-action: pan-y; }
+.portrait img, .portrait canvas { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.portrait canvas { position: absolute; inset: 0; height: 100%; }
 .home .site-header nav { justify-content: flex-start; }
 .name { font: 700 1em/.76 var(--display); font-stretch: 80%; letter-spacing: 0; }
 .name-row:first-child { font-size: max(var(--w) / 4.2, min(var(--w) / 2.75, var(--free) * .58)); }
@@ -74,20 +75,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .index p:not(.card-meta) { grid-area: 1 / 2 / span 2; }
 .index .card-meta { display: flex; gap: 14px; color: var(--muted); }
 
-/* The featured project, in highlighter green, with the wordmark as wide as the page allows and its own coral line. */
-@media (color-gamut: p3) { :root { --marker: color(display-p3 .68 1 .1); } }
-.feature { --logo: min(1.06 * var(--text-width), max(320px, (100vh - 340px) * 3.49)); position: relative; background: var(--marker); color: var(--dark); }
+/* The featured project in its own branding: black, with the white wordmark as wide as the page allows and its coral line. */
+.feature { --logo: min(1.06 * var(--text-width), max(320px, (100vh - 340px) * 3.49)); position: relative; background: #050505; color: #fff; }
 .feature-stage { display: flex; align-items: center; min-height: var(--screen); padding-block: 72px calc(72px + var(--bars)); }
 .feature-anchor { position: absolute; top: 0; }
 .feature h2 { position: relative; width: var(--logo); aspect-ratio: 1365.45 / 391; margin-left: calc(var(--logo) * -.029); }
-.wordmark { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; overflow: visible; fill: var(--dark); touch-action: pan-y; }
+.wordmark { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; overflow: visible; fill: #fff; touch-action: pan-y; }
 .wordmark-line { fill: #ff7e70; }
 .feature-text { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; margin-top: clamp(28px, 5vw, 64px); }
 .feature-lead { font: 850 clamp(40px, 4.3vw, 74px)/.94 var(--display); font-stretch: 72%; letter-spacing: -.01em; text-wrap: balance; }
-.feature-text div p { max-width: 52ch; }
+.feature-text div p { max-width: 52ch; color: #b5b5b5; }
 .feature-text div p + p { margin-top: 12px; }
-.button { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 6px; background: var(--dark); color: #fff; font-weight: 600; text-decoration: none; }
-.button:hover { background: #2a353c; }
+.button { display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 6px; background: #fff; color: #050505; font-weight: 600; text-decoration: none; }
+.button:hover { background: #dcdcdc; }
 
 .site-footer { padding-block: clamp(56px, 7vw, 96px); background: var(--dark); color: var(--light); }
 .site-footer h2 { font: 400 18px/1.5 var(--sans); color: var(--muted-on-dark); }
@@ -120,7 +120,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   .hero { padding-top: 0; }
   .hero { --w: var(--text-width); flex-direction: column; align-items: stretch; justify-content: flex-end; }
   /* On a phone the portrait stands on the name, in the room the display leaves. */
-  .portrait { position: static; align-self: flex-end; width: min(44vw, 100vw - 222px); height: clamp(140px, 100svh - 540px, 320px); margin: 10px 6px 4px 0; }
+  .portrait { position: static; align-self: flex-end; width: min(46vw, 100vw - 214px, .8 * clamp(140px, 100svh - 532px, 340px)); margin: 6px 0 0; }
   .name-row:first-child { font-size: calc(var(--w) / 2.7); }
   .name-row + .name-row { font-size: calc(var(--w) / 2); }
   .hero-text { grid-template-columns: minmax(0, 1fr); margin-top: 28px; font-size: 16px; }
